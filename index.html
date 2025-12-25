@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas Bé Giang</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-sky: #0f2027;
+            --mid-sky: #203a43;
+            --light-sky: #2c5364;
+            --gold: #FFD700;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to bottom, var(--dark-sky), var(--mid-sky), var(--light-sky));
+            font-family: 'Great Vibes', cursive;
+            position: relative;
+        }
+
+        /* --- BACKGROUND --- */
+        .moon {
+            position: absolute;
+            top: 5vh;
+            right: 10vw;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 40% 40%, #fff, #fdfbf7);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.8);
+            z-index: 1;
+        }
+
+        .snow-ground {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 25vh;
+            background: white;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: scaleX(1.5);
+            box-shadow: 0 -10px 20px rgba(255, 255, 255, 0.3);
+            z-index: 5;
+        }
+
+        /* --- MAIN CHARACTERS (TO & ĐẸP) --- */
+
+        /* 1. CÂY THÔNG (Trái) */
+        .deluxe-tree {
+            position: absolute;
+            bottom: 5vh; /* Đặt chân cây trên mặt tuyết */
+            left: -5vw;
+            height: 90vh; /* Rất cao */
+            width: 50vw;
+            z-index: 10;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+            transform-origin: bottom center;
+            animation: treeSway 6s ease-in-out infinite alternate;
+        }
+        
+        /* 2. NGƯỜI TUYẾT (Phải) */
+        .deluxe-snowman {
+            position: absolute;
+            bottom: 2vh;
+            right: 5vw;
+            height: 50vh; /* Cao bằng nửa màn hình */
+            width: 30vw;
+            z-index: 11;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3));
+            animation: snowmanBounce 3s ease-in-out infinite;
+        }
+
+        /* 3. SANTA (Bay ngang) */
+        .deluxe-santa {
+            position: absolute;
+            top: 15vh;
+            left: -800px; /* Xuất phát xa bên trái */
+            width: 800px; /* Rất dài */
+            height: auto;
+            z-index: 8; /* Bay sau cây thông một chút */
+            filter: drop-shadow(0 20px 20px rgba(0,0,0,0.4));
+            animation: flyAcrossSky 25s linear infinite;
+        }
+
+        /* --- CARD NỘI DUNG (Ở GIỮA) --- */
+        .glass-card {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            color: #fff;
+            z-index: 20;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            opacity: 0; /* Ẩn mặc định */
+            transition: opacity 2s ease;
+        }
+
+        h1 {
+            font-size: 80px;
+            margin: 0;
+            line-height: 1;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6);
+        }
+        
+        .sub-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 18px;
+            margin-top: 20px;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 25px;
+            background: linear-gradient(45deg, #ff357a, #fff172);
+            border-radius: 50px;
+            color: #0f2027;
+            text-decoration: none;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 53, 122, 0.4);
+            transition: transform 0.2s;
+        }
+        .btn-link:hover { transform: scale(1.1); }
+
+        /* --- ANIMATIONS --- */
+        @keyframes treeSway { from { transform: rotate(-1deg); } to { transform: rotate(1deg); } }
+        @keyframes snowmanBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px) rotate(2deg); } }
+        @keyframes flyAcrossSky {
+            0% { left: -800px; transform: translateY(0) rotate(-2deg); }
+            20% { transform: translateY(30px) rotate(0deg); }
+            40% { transform: translateY(-30px) rotate(2deg); }
+            60% { transform: translateY(20px) rotate(0deg); }
+            100% { left: 120vw; transform: translateY(0) rotate(-2deg); }
+        }
+
+        /* --- UTILS --- */
+        #startBtn {
+            position: fixed; inset: 0; background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            color: white; font-family: 'Quicksand'; font-size: 2em; cursor: pointer;
+        }
+        #snow-container { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+        
+        /* Hiệu ứng đèn nháy trên cây */
+        .bulb { animation: blink 1.5s infinite alternate; }
+        .bulb:nth-child(even) { animation-delay: 0.5s; }
+        .bulb:nth-child(3n) { animation-delay: 1s; }
+        @keyframes blink { from { opacity: 0.4; filter: brightness(1); } to { opacity: 1; filter: brightness(1.8); } }
+
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="startBtn" onclick="startShow()">
+        <div>✨ Tặng bé Giang ✨</div>
+    </div>
+
+    <div class="moon"></div>
+    <div class="snow-ground"></div>
+
+    <div class="deluxe-tree">
+        <svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMax meet" width="100%" height="100%">
+            <defs>
+                <linearGradient id="treeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#0f5132" /> <stop offset="50%" style="stop-color:#198754" /> <stop offset="100%" style="stop-color:#0f5132" />
+                </linearGradient>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" style="stop-color:#fff" />
+                    <stop offset="100%" style="stop-color:#ffc107" />
+                </radialGradient>
+            </defs>
+            
+            <path d="M220,750 L280,750 L270,790 L230,790 Z" fill="#5D4037" />
+
+            <path d="M100,750 Q250,800 400,750 L350,550 Q250,600 150,550 Z" fill="url(#treeGrad)" />
+            <path d="M130,580 Q250,630 370,580 L320,400 Q250,450 180,400 Z" fill="url(#treeGrad)" />
+            <path d="M160,430 Q250,480 340,430 L300,280 Q250,320 200,280 Z" fill="url(#treeGrad)" />
+            <path d="M190,300 Q250,340 310,300 L250,150 L190,300 Z" fill="url(#treeGrad)" />
+
+            <path d="M150,650 Q250,750 350,620" fill="none" stroke="#FFD700" stroke-width="3" opacity="0.7"/>
+            <path d="M180,480 Q250,580 320,460" fill="none" stroke="#FFD700" stroke-width="3" opacity="0.7"/>
+            <path d="M210,350 Q250,400 290,330" fill="none" stroke="#FFD700" stroke-width="3" opacity="0.7"/>
+
+            <circle cx="150" cy="730" r="12" fill="#d63384" class="bulb" />
+            <circle cx="350" cy="720" r="12" fill="#0dcaf0" class="bulb" />
+            <circle cx="250" cy="680" r="14" fill="#ffc107" class="bulb" />
+            <circle cx="180" cy="550" r="10" fill="#fd7e14" class="bulb" />
+            <circle cx="320" cy="540" r="10" fill="#d63384" class="bulb" />
+            <circle cx="250" cy="500" r="12" fill="#0dcaf0" class="bulb" />
+            <circle cx="250" cy="350" r="10" fill="#ffc107" class="bulb" />
+
+            <path d="M250,110 L265,145 L300,145 L270,165 L280,200 L250,180 L220,200 L230,165 L200,145 L235,145 Z" fill="url(#starGlow)" filter="drop-shadow(0 0 20px gold)"/>
+        </svg>
+    </div>
+
+    <div class="deluxe-santa">
+        <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet" width="100%">
+            <g transform="translate(600, 100) scale(0.8)">
+                <path d="M20,60 Q40,30 80,50 L90,20 L100,40 L120,30" fill="none" stroke="#5D4037" stroke-width="4"/> <path d="M0,60 Q30,40 60,60 Q80,50 100,70 L90,120 Q50,140 10,120 Z" fill="#8D6E63"/> <circle cx="100" cy="70" r="5" fill="red" /> <path d="M20,120 L20,160 M90,120 L90,160" stroke="#5D4037" stroke-width="5"/> </g>
+            <g transform="translate(450, 110) scale(0.8)">
+                 <path d="M20,60 Q40,30 80,50 L90,20 L100,40 L120,30" fill="none" stroke="#5D4037" stroke-width="4"/>
+                <path d="M0,60 Q30,40 60,60 Q80,50 100,70 L90,120 Q50,140 10,120 Z" fill="#795548"/>
+                <path d="M20,120 L20,160 M90,120 L90,160" stroke="#5D4037" stroke-width="5"/>
+            </g>
+            <line x1="280" y1="140" x2="600" y2="140" stroke="#FFC107" stroke-width="2"/>
+
+            <g transform="translate(50, 80)">
+                <path d="M0,100 C20,150 150,150 200,80 L220,20 L150,20 L100,60 Z" fill="#D32F2F"/>
+                <path d="M-20,130 C20,170 200,170 240,110" fill="none" stroke="#C0C0C0" stroke-width="8" stroke-linecap="round"/> <circle cx="150" cy="40" r="35" fill="#5D4037"/>
+                <path d="M120,20 L180,20 L180,50 L120,50 Z" fill="#ffeb3b" transform="rotate(15 150 35)"/>
+                
+                <circle cx="80" cy="50" r="25" fill="#ffcdd2"/> <path d="M55,50 Q80,90 105,50" fill="#fff"/> <path d="M50,40 L80,0 L110,40 Z" fill="#D32F2F"/> <circle cx="80" cy="0" r="8" fill="#fff"/>
+                <circle cx="70" cy="45" r="3" fill="black"/> <circle cx="90" cy="45" r="3" fill="black"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="deluxe-snowman">
+        <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax meet" width="100%" height="100%">
+            <defs>
+                <radialGradient id="snowGrad" cx="30%" cy="30%" r="80%">
+                    <stop offset="0%" style="stop-color:#fff" />
+                    <stop offset="100%" style="stop-color:#cfd8dc" /> </radialGradient>
+            </defs>
+            
+            <circle cx="150" cy="300" r="90" fill="url(#snowGrad)" />
+            <circle cx="150" cy="180" r="70" fill="url(#snowGrad)" />
+            <circle cx="150" cy="80" r="50" fill="url(#snowGrad)" />
+
+            <path d="M110,110 Q150,150 190,110 L190,130 Q150,170 110,130 Z" fill="#d63384"/>
+            <path d="M130,130 L130,220 L170,220 L170,130" fill="#d63384"/>
+
+            <circle cx="135" cy="70" r="5" fill="#212121"/>
+            <circle cx="165" cy="70" r="5" fill="#212121"/>
+            <path d="M140,90 Q150,100 160,90" fill="none" stroke="#212121" stroke-width="3" stroke-linecap="round"/>
+
+            <polygon points="150,80 150,90 200,85" fill="#ff6d00" />
+
+            <path d="M85,180 L20,150 M30,155 L20,130 M30,155 L10,160" stroke="#5D4037" stroke-width="6" stroke-linecap="round"/>
+            <path d="M215,180 L280,150 M270,155 L290,130" stroke="#5D4037" stroke-width="6" stroke-linecap="round"/>
+
+            <path d="M100,40 L200,40 L200,50 L100,50 Z" fill="#212121"/>
+            <rect x="120" y="-10" width="60" height="50" fill="#212121"/>
+            <rect x="120" y="30" width="60" height="10" fill="#D32F2F"/> <circle cx="150" cy="180" r="6" fill="#212121"/>
+            <circle cx="150" cy="210" r="6" fill="#212121"/>
+            <circle cx="150" cy="280" r="6" fill="#212121"/>
+        </svg>
+    </div>
+
+    <div class="glass-card" id="mainContent">
+        <div style="font-size: 30px; margin-bottom: 10px;">🎄 Tặng bé Giang 🎄</div>
+        <h1></h1>
+        <div class="sub-text">
+            Giáng Sinh ấm áp và hạnh phúc nhé!<br>
+            Luôn vui vẻ và cười thật tươi nha bé ^^<br>
+            Miss you so much.............
+        </div>
+        <a href="https://www.facebook.com/tinabingg" target="_blank" class="btn-link"> Giang is me  </a>
+    </div>
+
+    <div id="snow-container"></div>
+
+    <script>
+        // JS Tạo tuyết (Giữ nguyên logic hiệu quả)
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const symbols = ['❄', '•', '✨'];
+            setInterval(() => {
+                const flake = document.createElement('div');
+                flake.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                flake.style.position = 'absolute';
+                flake.style.color = 'white';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = Math.random() * 20 + 10 + 'px';
+                flake.style.opacity = Math.random() * 0.7 + 0.3;
+                flake.style.top = '-30px';
+                flake.style.textShadow = '0 0 5px white';
+                flake.style.zIndex = '100';
+                
+                // Animation rơi
+                const duration = Math.random() * 5 + 5;
+                flake.style.transition = `top ${duration}s linear, opacity ${duration}s ease-in`;
+                
+                container.appendChild(flake);
+
+                setTimeout(() => {
+                    flake.style.top = '110vh';
+                    flake.style.opacity = 0;
+                }, 100);
+
+                setTimeout(() => { flake.remove(); }, duration * 1000);
+            }, 100);
+        }
+
+        function startShow() {
+            // Hiệu ứng Fade out nút Start
+            const btn = document.getElementById('startBtn');
+            btn.style.transition = 'opacity 1s';
+            btn.style.opacity = 0;
+            setTimeout(() => btn.remove(), 1000);
+
+            // Hiện nội dung
+            document.getElementById('mainContent').style.opacity = 1;
+
+            // Chơi nhạc
+            const audio = document.getElementById('bgMusic');
+            audio.volume = 0.8;
+            audio.play().catch(e => console.log(e));
+
+            // Bắt đầu tuyết
+            createSnow();
+        }
+    </script>
+</body>
+</html>
